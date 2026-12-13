@@ -98,9 +98,19 @@ def try_connect(ip):
     return False
 
 
+def drop_stale():
+    """Remove offline/unauthorized entries so adb never sees two 'devices'."""
+    for line in adb("devices").splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] != "device":
+            adb("disconnect", parts[0])
+            print(f"dropped stale {parts[0]} ({parts[1]})")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     install = "--install" in sys.argv
+    drop_stale()
 
     if not online_device():
         for ip in candidate_ips(args[0] if args else None):
