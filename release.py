@@ -71,4 +71,11 @@ subprocess.run(
     check=True,
 )
 subprocess.run(["git", "push"], cwd=root, check=True)
-print("pushed - installed apps will offer the update on next launch")
+
+# 5) tag - GitHub Actions turns the tag into a Release page with the APK attached
+tag = f"v{name}"
+subprocess.run(
+    ["git", "tag", "-f", "-a", tag, "-m", f"HskLab {name}"], cwd=root, check=True
+)
+subprocess.run(["git", "push", "-f", "origin", tag], cwd=root, check=True)
+print(f"pushed tag {tag} - the Release page with the APK appears on GitHub in a minute")

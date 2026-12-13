@@ -1,0 +1,23 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub release with the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" updates/*.apk \
+            --title "HskLab $GITHUB_REF_NAME" \
+            --notes "آخر نسخة من التطبيق. حمّل الـ APK من الملفات تحت، وأي نسخة قديمة هتحدّث نفسها من جوه التطبيق."
