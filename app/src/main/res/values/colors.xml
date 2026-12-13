@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E1117</color>
+    <color name="surface">#161B24</color>
+    <color name="surface_high">#1E2532</color>
+    <color name="border">#2A3342</color>
+
+    <color name="text_primary">#F5F7FA</color>
+    <color name="text_secondary">#98A2B3</color>
+
+    <color name="accent">#4C8DFF</color>
+    <color name="blue_soft">#16253D</color>
+    <color name="blue_text">#93BAFF</color>
+
+    <color name="amber">#F5A524</color>
+    <color name="amber_soft">#2E2412</color>
+    <color name="amber_text">#F5C46B</color>
+
+    <color name="success">#22C55E</color>
+    <color name="success_soft">#12301F</color>
+    <color name="success_text">#6EE7A0</color>
+
+    <color name="danger">#EF4444</color>
+    <color name="danger_soft">#3A1518</color>
+    <color name="danger_text">#FCA5A5</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="icon_bg">#10131A</color>
+</resources>

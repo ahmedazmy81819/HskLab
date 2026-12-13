@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مختبر HSK</string>
+
+    <!-- Start screen -->
+    <string name="main_kicker">HSK · مفردات صينية</string>
+    <string name="main_title">مختبر كلمات HSK</string>
+    <string name="main_subtitle">اختر المجموعة اللي عايز تذاكرها</string>
+    <string name="dictionary_title">القاموس الكامل</string>
+    <string name="words_count">%1$d كلمة</string>
+    <string name="words_count_progress">%1$d كلمة · صح %2$d · غلط %3$d</string>
+    <string name="progress_saved_hint">التقدم محفوظ تلقائياً على جهازك</string>
+
+    <!-- Study screen -->
+    <string name="progress_format">%1$d / %2$d</string>
+    <string name="score_correct">صح: %1$d</string>
+    <string name="score_wrong">غلط: %1$d</string>
+    <string name="action_shuffle">لخبطة</string>
+    <string name="action_wrong_only">الغلط بس</string>
+    <string name="action_wrong_batch">الـ (%1$d)</string>
+    <string name="action_reset">تصفير</string>
+    <string name="tap_hint">اضغط على الكارت لإظهار / إخفاء الترجمة</string>
+    <string name="label_sound">النطق: </string>
+    <string name="label_english">English: </string>
+    <string name="eval_wrong">غلط</string>
+    <string name="eval_correct">صح</string>
+    <string name="nav_prev">السابق</string>
+    <string name="nav_next">التالي</string>
+    <string name="cd_back">رجوع</string>
+    <string name="last_word">وصلت لآخر كلمة في المجموعة الحالية</string>
+    <string name="no_wrong">معندكش أسئلة غلط حالياً</string>
+    <string name="empty_batch">المجموعة فاضية</string>
+    <string name="reset_title">تصفير التقدم</string>
+    <string name="reset_message">هل أنت متأكد إنك عايز تصفّر التقدم والعدادات للمجموعة دي؟</string>
+    <string name="confirm">نعم، صفّر</string>
+    <string name="cancel">إلغاء</string>
+    <string name="mark_correct">صح ✓</string>
+    <string name="mark_wrong">غلط ✗</string>
+    <string name="update_title">تحديث جديد (%1$s)</string>
+    <string name="update_message">فيه نسخة أحدث من البرنامج. تحب تحدّث دلوقتي؟</string>
+    <string name="update_now">تحديث</string>
+    <string name="later">لاحقاً</string>
+    <string name="update_downloading">بيحمّل التحديث…</string>
+    <string name="update_failed">مقدرتش أحمّل التحديث. جرّب تاني لما يكون النت كويس</string>
+    <string name="update_install_hint">لو الأندرويد سألك تسمح بالتثبيت، اسمح للتطبيق مرة واحدة بس</string>
+</resources>
