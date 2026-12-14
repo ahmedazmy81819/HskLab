@@ -218,43 +218,86 @@ class GrammarDetailActivity : AppCompatActivity() {
     }
 
     private fun tableView(rows: List<List<String>>): View {
-        val card = LinearLayout(this).apply {
+        val cols = rows.maxOfOrNull { it.size } ?: 0
+        if (cols == 0) return divider()
+
+        // Excel-like column widths: proportional to the longest cell in each column.
+        val weights = IntArray(cols) { c ->
+            rows.maxOf { row -> (row.getOrNull(c) ?: "").length }.coerceIn(5, 34)
+        }
+        // Weighted LinearLayout children are measured with width 0 in the first pass,
+        // which collapses their height - so compute the pixel widths ourselves.
+        val available = resources.displayMetrics.widthPixels - dp(20) * 2 - dp(1) * (cols - 1)
+        val widths = IntArray(cols) { c ->
+            (available.toLong() * weights[c] / weights.sum()).toInt()
+        }
+
+        val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.bg_block_surface)
-            setPadding(dp(14), dp(6), dp(14), dp(6))
+            setBackgroundResource(R.drawable.bg_table)
+            clipToOutline = true
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = dp(10) }
         }
+
         rows.forEachIndexed { i, row ->
             val header = i == 0
-            val sb = SpannableStringBuilder()
-            row.forEachIndexed { c, cell ->
-                if (c > 0) sb.append("  ｜  ")
-                val start = sb.length
-                sb.append(cell.mdInline())
-                sb.setSpan(
-                    StyleSpan(if (header || c == 0) Typeface.BOLD else Typeface.NORMAL),
-                    start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                sb.setSpan(
-                    ForegroundColorSpan(color(if (header) R.color.accent else if (c == 0) R.color.text_primary else R.color.text_secondary)),
-                    start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-            card.addView(text(sb, size = 13f, spacing = 1.3f, marginTop = if (i == 0) 8 else 6).apply {
-                setPadding(0, dp(4), 0, dp(4))
-            })
+            container.addView(tableRow(row, widths, header, i))
             if (i < rows.size - 1) {
-                card.addView(View(this).apply {
+                container.addView(View(this).apply {
                     setBackgroundColor(color(R.color.border))
-                    layoutParams = LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, dp(1)
-                    )
+                    layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1))
                 })
             }
         }
-        return card
+        return container
+    }
+
+    /** One grid row: fixed-width cells, the column line is painted by the cell background. */
+    private fun tableRow(
+        cells: List<String>,
+        widths: IntArray,
+        header: Boolean,
+        rowIndex: Int
+    ): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setBackgroundColor(
+                color(
+                    when {
+                        header -> R.color.blue_soft
+                        rowIndex % 2 == 0 -> R.color.surface_high
+                        else -> R.color.surface
+                    }
+                )
+            )
+        }
+        for (c in widths.indices) {
+            val value = cells.getOrNull(c) ?: ""
+            row.addView(TextView(this).apply {
+                text = value.mdInline()
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                setTextColor(
+                    color(
+                        when {
+                            header -> R.color.accent
+                            c == 0 -> R.color.text_primary
+                            else -> R.color.text_secondary
+                        }
+                    )
+                )
+                setLineSpacing(0f, 1.25f)
+                textDirection = View.TEXT_DIRECTION_FIRST_STRONG
+                if (header || c == 0) setTypeface(typeface, Typeface.BOLD)
+                setPadding(dp(10), dp(9), dp(10), dp(9))
+                if (c > 0) setBackgroundResource(R.drawable.bg_table_cell)
+                layoutParams = LinearLayout.LayoutParams(
+                    widths[c], ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            })
+        }
+        return row
     }
 
     private fun divider(): View = View(this).apply {
