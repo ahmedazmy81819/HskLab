@@ -127,9 +127,18 @@ class GrammarDetailActivity : AppCompatActivity() {
                 is GrammarBlock.Paragraph -> content.addView(
                     text(stylize(block.text), size = 14f, spacing = 1.35f, marginTop = 8)
                 )
-                is GrammarBlock.Bullet -> content.addView(
-                    text(SpannableStringBuilder("•  ").append(stylize(block.text)), size = 14f, spacing = 1.3f, marginTop = 6)
-                )
+                is GrammarBlock.Bullet -> {
+                    val bullet = SpannableStringBuilder("•  ")
+                    if (block.text.contains('＿')) {
+                        bullet.setSpan(
+                            ForegroundColorSpan(color(R.color.accent)), 0, 1,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                    }
+                    content.addView(
+                        text(bullet.append(stylize(block.text)), size = 14f, spacing = 1.3f, marginTop = 6)
+                    )
+                }
                 is GrammarBlock.Example -> content.addView(exampleView(block))
                 is GrammarBlock.Formula -> content.addView(formulaView(block.text))
                 is GrammarBlock.Quote -> content.addView(quoteView(block.text))

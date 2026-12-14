@@ -13,11 +13,10 @@ import re
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-md_path = (
-    pathlib.Path(sys.argv[1])
-    if len(sys.argv) > 1
-    else root.parent / "HSK1-2-grammar-ar.md"
-)
+default_md = root / "content/HSK1-2-grammar-ar.md"
+if not default_md.exists():
+    default_md = root.parent / "HSK1-2-grammar-ar.md"
+md_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else default_md
 out_path = root / "app/src/main/assets/grammar.json"
 
 
