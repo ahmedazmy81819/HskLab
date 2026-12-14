@@ -43,4 +43,12 @@
     <string name="update_downloading">بيحمّل التحديث…</string>
     <string name="update_failed">مقدرتش أحمّل التحديث. جرّب تاني لما يكون النت كويس</string>
     <string name="update_install_hint">لو الأندرويد سألك تسمح بالتثبيت، اسمح للتطبيق مرة واحدة بس</string>
+    <string name="grammar_title">القواعد</string>
+    <string name="grammar_subtitle">شرح كامل HSK 1 و2</string>
+    <string name="grammar_search_hint">دوّر على قاعدة أو كلمة…</string>
+    <string name="grammar_points">%1$d نقطة</string>
+    <string name="grammar_meta_search">%1$s · %2$d نقطة</string>
+    <string name="grammar_no_results">مفيش نتائج</string>
+    <string name="grammar_reference">مرجع سريع</string>
+    <string name="grammar_position">%1$d / %2$d</string>
 </resources>

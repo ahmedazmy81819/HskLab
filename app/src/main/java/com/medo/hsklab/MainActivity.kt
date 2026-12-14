@@ -38,6 +38,11 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialCardView>(R.id.cardHsk1).setOnClickListener { open(Levels.HSK1) }
         findViewById<MaterialCardView>(R.id.cardHsk2).setOnClickListener { open(Levels.HSK2) }
         findViewById<MaterialCardView>(R.id.cardDictionary).setOnClickListener { open(Levels.DICTIONARY) }
+        findViewById<MaterialCardView>(R.id.cardGrammar).setOnClickListener {
+            startActivity(Intent(this, GrammarActivity::class.java))
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.study_enter, R.anim.stay)
+        }
 
         playEntrance()
         checkForUpdates()
@@ -116,6 +121,7 @@ class MainActivity : AppCompatActivity() {
             findViewById<View>(R.id.cardHsk1),
             findViewById<View>(R.id.cardHsk2),
             findViewById<View>(R.id.cardDictionary),
+            findViewById<View>(R.id.cardGrammar),
             findViewById<View>(R.id.footerHint)
         )
         val lift = 20f * resources.displayMetrics.density
