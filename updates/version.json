@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-1.4.apk",
-  "notes": "بحث شامل: اكتب الرمز أو البينيين من غير تشكيل أو المعنى العربي - وكل نتيجة بتقولك هي في أنهي مستوى مع معناها ونطقها"
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-1.5.apk",
+  "notes": "فحص التحديث بيشتغل دلوقتي كل مرة ترجع للتطبيق (كل 10 دقايق على الأكثر) مش بس أول فتحة"
 }

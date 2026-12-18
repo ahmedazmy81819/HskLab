@@ -21,6 +21,7 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity() {
 
     private val updateExecutor = Executors.newSingleThreadExecutor()
+    private var lastUpdateCheck = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +51,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         playEntrance()
-        checkForUpdates()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Check whenever the app comes back to the front, but at most every 10 minutes
+        // so a dismissed update dialog does not nag on every resume.
+        val now = System.currentTimeMillis()
+        if (now - lastUpdateCheck > 10 * 60_000L) {
+            lastUpdateCheck = now
+            checkForUpdates()
+        }
     }
 
     override fun onDestroy() {
