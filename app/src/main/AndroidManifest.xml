@@ -35,6 +35,11 @@
             android:exported="false"
             android:parentActivityName=".GrammarActivity" />
 
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

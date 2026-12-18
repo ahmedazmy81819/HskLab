@@ -51,4 +51,8 @@
     <string name="grammar_no_results">مفيش نتائج</string>
     <string name="grammar_reference">مرجع سريع</string>
     <string name="grammar_position">%1$d / %2$d</string>
+    <string name="search_title">بحث</string>
+    <string name="search_hint">ابحث عن رمز، معنى أو بينيين…</string>
+    <string name="search_no_results">مفيش نتائج - جرّب بينيين من غير تشكيل، أو جزء من المعنى</string>
+    <string name="search_card_hint">ابحث عن كلمة، معنى أو بينيين…</string>
 </resources>

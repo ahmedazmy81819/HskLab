@@ -43,6 +43,11 @@ class MainActivity : AppCompatActivity() {
             @Suppress("DEPRECATION")
             overridePendingTransition(R.anim.study_enter, R.anim.stay)
         }
+        findViewById<MaterialCardView>(R.id.cardSearch).setOnClickListener {
+            startActivity(Intent(this, SearchActivity::class.java))
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.study_enter, R.anim.stay)
+        }
 
         playEntrance()
         checkForUpdates()
@@ -118,6 +123,7 @@ class MainActivity : AppCompatActivity() {
         if (!animationsEnabled()) return
         val views = listOf(
             findViewById<View>(R.id.headerBlock),
+            findViewById<View>(R.id.cardSearch),
             findViewById<View>(R.id.cardHsk1),
             findViewById<View>(R.id.cardHsk2),
             findViewById<View>(R.id.cardDictionary),
