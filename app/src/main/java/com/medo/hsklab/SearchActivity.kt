@@ -3,6 +3,7 @@ package com.medo.hsklab
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -16,7 +17,10 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 
-/** One search box over every deck: hanzi, pinyin (tones optional), Arabic or English. */
+/**
+ * One search box over every deck: hanzi, pinyin (tones optional), Arabic or English.
+ * Results are grouped by level; tap a level to see its words.
+ */
 class SearchActivity : AppCompatActivity() {
 
     companion object {
@@ -63,47 +67,85 @@ class SearchActivity : AppCompatActivity() {
             emptyState.isVisible = false
             return
         }
-        val hits = SearchIndex.search(this, query)
+        val hits = SearchIndex.search(this, query).take(MAX_RESULTS)
         emptyState.isVisible = hits.isEmpty()
         emptyText.text = getString(R.string.search_no_results)
 
-        val inflater = LayoutInflater.from(this)
-        hits.take(MAX_RESULTS).forEachIndexed { i, hit ->
-            val card = inflater.inflate(R.layout.item_search_result, results, false) as MaterialCardView
-            card.findViewById<TextView>(R.id.resultHanzi).text = hit.word.hanzi
-            card.findViewById<TextView>(R.id.resultPinyin).text = hit.word.pinyin
-            card.findViewById<TextView>(R.id.resultSound).apply {
-                text = hit.word.sound
-                isVisible = hit.word.sound.isNotBlank()
-            }
-            card.findViewById<TextView>(R.id.resultArabic).text = hit.word.ar
-            card.findViewById<TextView>(R.id.resultEnglish).apply {
-                text = hit.word.en
-                isVisible = hit.word.en.isNotBlank()
-            }
-            card.findViewById<TextView>(R.id.resultLevel).apply {
-                text = hit.levelTitle
-                setTextColor(
-                    ContextCompat.getColor(
-                        this@SearchActivity,
-                        when (hit.level) {
-                            Levels.HSK1 -> R.color.blue_text
-                            Levels.HSK2 -> R.color.amber_text
-                            else -> R.color.text_secondary
-                        }
-                    )
-                )
-            }
-            results.addView(card)
+        val byLevel = linkedMapOf<Int, MutableList<SearchHit>>()
+        hits.forEach { byLevel.getOrPut(it.level) { mutableListOf() }.add(it) }
 
-            if (animationsEnabled()) {
-                card.alpha = 0f
-                card.translationY = dp(8).toFloat()
-                card.animate().alpha(1f).translationY(0f)
-                    .setStartDelay(12L * i)
-                    .setDuration(180).start()
+        val inflater = LayoutInflater.from(this)
+        byLevel.forEach { (level, group) ->
+            val wordsBox = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(8) }
             }
+            group.forEach { hit -> wordsBox.addView(resultCard(inflater, hit)) }
+
+            val header = inflater.inflate(R.layout.item_search_group, results, false)
+            header.findViewById<TextView>(R.id.groupTitle).apply {
+                text = group.first().levelTitle
+                setTextColor(ContextCompat.getColor(this@SearchActivity, levelColor(level)))
+            }
+            header.findViewById<TextView>(R.id.groupPreview).text =
+                group.take(8).joinToString("، ") { it.word.hanzi }
+            header.findViewById<TextView>(R.id.groupCount).text =
+                getString(R.string.search_count, group.size)
+            val chevron = header.findViewById<TextView>(R.id.groupChevron)
+            header.setOnClickListener { toggleGroup(wordsBox, chevron) }
+
+            results.addView(header)
+            results.addView(wordsBox)
         }
+    }
+
+    private fun toggleGroup(box: View, chevron: View) {
+        val open = box.visibility == View.VISIBLE
+        if (animationsEnabled()) {
+            chevron.animate().rotation(if (open) 0f else -90f).setDuration(160).start()
+            if (open) {
+                box.animate().alpha(0f).setDuration(120).withEndAction {
+                    box.visibility = View.GONE
+                    box.alpha = 1f
+                }.start()
+            } else {
+                box.alpha = 0f
+                box.visibility = View.VISIBLE
+                box.animate().alpha(1f).setDuration(180).start()
+            }
+        } else {
+            box.visibility = if (open) View.GONE else View.VISIBLE
+            chevron.rotation = if (open) 0f else -90f
+        }
+    }
+
+    private fun resultCard(inflater: LayoutInflater, hit: SearchHit): View {
+        val card = inflater.inflate(R.layout.item_search_result, results, false) as MaterialCardView
+        card.findViewById<TextView>(R.id.resultHanzi).text = hit.word.hanzi
+        card.findViewById<TextView>(R.id.resultPinyin).text = hit.word.pinyin
+        card.findViewById<TextView>(R.id.resultSound).apply {
+            text = hit.word.sound
+            isVisible = hit.word.sound.isNotBlank()
+        }
+        card.findViewById<TextView>(R.id.resultArabic).text = hit.word.ar
+        card.findViewById<TextView>(R.id.resultEnglish).apply {
+            text = hit.word.en
+            isVisible = hit.word.en.isNotBlank()
+        }
+        card.findViewById<TextView>(R.id.resultLevel).apply {
+            text = hit.levelTitle
+            setTextColor(ContextCompat.getColor(this@SearchActivity, levelColor(hit.level)))
+        }
+        return card
+    }
+
+    private fun levelColor(level: Int): Int = when (level) {
+        Levels.HSK1 -> R.color.blue_text
+        Levels.HSK2 -> R.color.amber_text
+        else -> R.color.text_secondary
     }
 
     @Suppress("DEPRECATION")

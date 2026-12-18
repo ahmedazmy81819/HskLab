@@ -55,4 +55,5 @@
     <string name="search_hint">ابحث عن رمز، معنى أو بينيين…</string>
     <string name="search_no_results">مفيش نتائج - جرّب بينيين من غير تشكيل، أو جزء من المعنى</string>
     <string name="search_card_hint">ابحث عن كلمة، معنى أو بينيين…</string>
+    <string name="search_count">%1$d نتيجة</string>
 </resources>

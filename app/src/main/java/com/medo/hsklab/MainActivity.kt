@@ -79,9 +79,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun showUpdateDialog(update: UpdateChecker.Update) {
         if (isFinishing || isDestroyed) return
+        val installed = UpdateChecker.installedVersionCode(this)
+        val history = update.historySince(installed)
         val message = buildString {
             append(getString(R.string.update_message))
-            if (update.notes.isNotBlank()) append("\n\n").append(update.notes)
+            if (history.isNotEmpty()) {
+                append("\n")
+                history.forEach { release ->
+                    append("\n• ").append(release.versionName).append(": ").append(release.notes)
+                }
+            } else if (update.notes.isNotBlank()) {
+                append("\n\n").append(update.notes)
+            }
         }
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.update_title, update.versionName.ifBlank { "جديد" }))

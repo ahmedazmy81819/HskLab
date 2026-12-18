@@ -47,13 +47,27 @@ remote = subprocess.run(
 ).stdout
 m = re.search(r"github\.com[:/]([^/]+)/([^/.\s]+)", remote)
 user, repo = m.group(1), m.group(2)
-(updates / "version.json").write_text(
+
+# keep the history of every release so an old install sees everything it missed
+version_file = updates / "version.json"
+history = []
+if version_file.exists():
+    try:
+        old = json.loads(version_file.read_text(encoding="utf-8"))
+        history = [r for r in old.get("releases", []) if r.get("versionCode") != code]
+    except Exception:
+        history = []
+history.append({"versionCode": code, "versionName": name, "notes": notes})
+history.sort(key=lambda r: r["versionCode"])
+
+version_file.write_text(
     json.dumps(
         {
             "versionCode": code,
             "versionName": name,
             "apkUrl": f"https://raw.githubusercontent.com/{user}/{repo}/main/updates/{apk.name}",
             "notes": notes,
+            "releases": history,
         },
         ensure_ascii=False,
         indent=2,
@@ -61,7 +75,7 @@ user, repo = m.group(1), m.group(2)
     + "\n",
     encoding="utf-8",
 )
-print(f"published {apk.name}")
+print(f"published {apk.name} (history: {len(history)} releases)")
 
 # 4) push - installed apps pick it up on their next launch
 subprocess.run(["git", "add", "-A"], cwd=root, check=True)

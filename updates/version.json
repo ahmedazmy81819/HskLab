@@ -1,6 +1,43 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-1.5.apk",
-  "notes": "فحص التحديث بيشتغل دلوقتي كل مرة ترجع للتطبيق (كل 10 دقايق على الأكثر) مش بس أول فتحة"
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-1.6.apk",
+  "notes": "البحث بقى متجمّع بالمستوى (دوس على المستوى تشوف كلماته) + شاشة التحديث بتعرض كل التحديثات اللي فاتتك من نسختك القديمة",
+  "releases": [
+    {
+      "versionCode": 1,
+      "versionName": "1.0",
+      "notes": "الإصدار الأول: HSK 1 و HSK 2 والقاموس، مع حفظ التقدم."
+    },
+    {
+      "versionCode": 2,
+      "versionName": "1.1",
+      "notes": "أول إصدار بيتحدّث من جوه التطبيق نفسه."
+    },
+    {
+      "versionCode": 3,
+      "versionName": "1.2",
+      "notes": "القاموس بقى الزيادات بس: اتشالت منه الكلمات الموجودة في HSK 1 و2."
+    },
+    {
+      "versionCode": 4,
+      "versionName": "1.3",
+      "notes": "قواعد HSK 1 و2 بشرح المبتدئ + جداول Excel + تنقّل بين الصفحات + بادج النتيجة على البطاقة."
+    },
+    {
+      "versionCode": 5,
+      "versionName": "1.4",
+      "notes": "بحث شامل: اكتب الرمز أو البينيين من غير تشكيل أو المعنى العربي - وكل نتيجة بتقولك هي في أنهي مستوى مع معناها ونطقها."
+    },
+    {
+      "versionCode": 6,
+      "versionName": "1.5",
+      "notes": "فحص التحديث بيشتغل دلوقتي كل مرة ترجع للتطبيق (كل 10 دقايق على الأكثر) مش بس أول فتحة."
+    },
+    {
+      "versionCode": 7,
+      "versionName": "1.6",
+      "notes": "البحث بقى متجمّع بالمستوى (دوس على المستوى تشوف كلماته) + شاشة التحديث بتعرض كل التحديثات اللي فاتتك من نسختك القديمة"
+    }
+  ]
 }

@@ -18,12 +18,19 @@ object UpdateChecker {
     const val VERSION_URL =
         "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/version.json"
 
+    data class ReleaseNote(val versionCode: Int, val versionName: String, val notes: String)
+
     data class Update(
         val versionCode: Int,
         val versionName: String,
         val apkUrl: String,
-        val notes: String
-    )
+        val notes: String,
+        val releases: List<ReleaseNote>
+    ) {
+        /** Every published release newer than [installed], oldest first. */
+        fun historySince(installed: Long): List<ReleaseNote> =
+            releases.filter { it.versionCode > installed }.sortedBy { it.versionCode }
+    }
 
     fun installedVersionCode(context: Context): Long = try {
         @Suppress("DEPRECATION")
@@ -41,11 +48,24 @@ object UpdateChecker {
             conn.readTimeout = 4000
             val raw = conn.inputStream.bufferedReader().use { it.readText() }
             val o = JSONObject(raw)
+            val releases = mutableListOf<ReleaseNote>()
+            val arr = o.optJSONArray("releases")
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val r = arr.getJSONObject(i)
+                    releases += ReleaseNote(
+                        r.optInt("versionCode"),
+                        r.optString("versionName"),
+                        r.optString("notes")
+                    )
+                }
+            }
             Update(
                 versionCode = o.getInt("versionCode"),
                 versionName = o.optString("versionName"),
                 apkUrl = o.getString("apkUrl"),
-                notes = o.optString("notes")
+                notes = o.optString("notes"),
+                releases = releases
             )
         } catch (e: Exception) {
             null
