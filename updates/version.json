@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "2.0",
-  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-2.0.apk",
-  "notes": "الشاشات الخمس اتبنت من الأول بواجهة Jetpack Compose: أنيميشن أنعم، انتقالات حقيقية بين الكروت والقوائم، ونفس المحتوى والتقدم المحفوظ",
+  "versionCode": 9,
+  "versionName": "2.1",
+  "apkUrl": "https://raw.githubusercontent.com/ahmedazmy81819/HskLab/main/updates/HskLab-2.1.apk",
+  "notes": "حفظ التقدم فوراً + رجوع لنفس الشاشة بعد لف الموبايل، قاموس أنضف (348 كلمة قصيرة)، تصحيح أخطاء في HSK 1 و2، بحث أدق، وألوان أوضح",
   "releases": [
     {
       "versionCode": 1,
@@ -43,6 +43,11 @@
       "versionCode": 8,
       "versionName": "2.0",
       "notes": "إعادة بناء كاملة بواجهة Jetpack Compose: أنيميشن أنعم وانتقالات بين الشاشات، ونفس المحتوى والتقدم محفوظ زي ما هو."
+    },
+    {
+      "versionCode": 9,
+      "versionName": "2.1",
+      "notes": "حفظ التقدم فوراً + رجوع لنفس الشاشة بعد لف الموبايل، قاموس أنضف (348 كلمة قصيرة)، تصحيح أخطاء في HSK 1 و2، بحث أدق، وألوان أوضح"
     }
   ]
 }
