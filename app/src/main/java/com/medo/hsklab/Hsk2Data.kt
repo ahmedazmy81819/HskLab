@@ -1,6 +1,6 @@
 package com.medo.hsklab
 
-// 150 words extracted from hsk2.html
+// 149 words from hsk2.html (merged the duplicate 对 entry)
 object Hsk2Data {
     val words: List<Word> = listOf(
         Word("您", "حضرتك (للاحترام)", "nín", "", "you (polite)"),
@@ -26,7 +26,7 @@ object Hsk2Data {
         Word("一起", "معاً", "yìqǐ", "", "together"),
         Word("再", "مرة أخرى", "zài", "", "again"),
         Word("就", "على الفور / بالذات", "jiù", "", "at once / right away"),
-        Word("因为……so以……", "لأن... لذلك...", "yīnwèi...suǒyǐ...", "", "because... so..."),
+        Word("因为……所以……", "لأن... لذلك...", "yīnwèi...suǒyǐ...", "", "because... so..."),
         Word("虽然……但是……", "على الرغم من... لكن...", "suīrán...dànshì...", "", "although... but..."),
         Word("从", "من (للمكان أو الزمان)", "cóng", "", "from"),
         Word("比", "مقارنة بـ", "bǐ", "", "comparing to"),
@@ -151,7 +151,6 @@ object Hsk2Data {
         Word("阴", "غائم (للطقس)", "yīn", "", "cloudy"),
         Word("错", "خاطئ / خطأ", "cuò", "", "wrong / mistake"),
         Word("快乐", "سعيد / مسرور", "kuàilè", "", "happy"),
-        Word("对", "إلى / تجاه", "duì", "", "to / towards"),
-        Word("对", "صحيح / نعم", "duì", "", "right / correct"),
+        Word("对", "إلى / تجاه / صحيح / نعم", "duì", "دوي", "to / towards; right / correct"),
     )
 }

@@ -17,7 +17,7 @@
     <string name="score_wrong">غلط: %1$d</string>
     <string name="action_shuffle">لخبطة</string>
     <string name="action_wrong_only">الغلط بس</string>
-    <string name="action_wrong_batch">الـ (%1$d)</string>
+    <string name="action_wrong_only_count">الغلط (%1$d)</string>
     <string name="action_reset">تصفير</string>
     <string name="tap_hint">اضغط على الكارت لإظهار / إخفاء الترجمة</string>
     <string name="label_sound">النطق: </string>

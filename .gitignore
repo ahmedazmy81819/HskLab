@@ -1,8 +1,9 @@
-.gradle/
 build/
-app/build/
+.gradle/
+.kotlin/
 local.properties
-.device-ip
 .idea/
 *.iml
+
+.device-ip
 .DS_Store

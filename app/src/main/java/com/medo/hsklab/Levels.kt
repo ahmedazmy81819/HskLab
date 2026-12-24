@@ -22,13 +22,13 @@ object Levels {
 
     fun subtitle(level: Int): String = when (level) {
         HSK2 -> "المستوى الثاني · مفردات أوسع"
-        DICTIONARY -> "كل كلمات القاموس في مكان واحد"
+        DICTIONARY -> "كلمات وعبارات مختارة من الدروس"
         else -> "المستوى الأول · الأساسيات"
     }
 
     fun prefsKey(level: Int): String = when (level) {
         HSK2 -> "hsk2"
-        DICTIONARY -> "dictionary"
+        DICTIONARY -> "dictionary_v2"
         else -> "hsk1"
     }
 }

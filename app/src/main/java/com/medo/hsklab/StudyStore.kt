@@ -20,7 +20,6 @@ class StudyStore(context: Context, level: Int) {
     val wrongIds = mutableListOf<Int>()
     val questions = mutableListOf<Int>()
     var index = 0
-    var wrongOnly = false
 
     init {
         load()
@@ -49,7 +48,6 @@ class StudyStore(context: Context, level: Int) {
             }
         }
         index = prefs.getInt("$key.index", 0)
-        wrongOnly = prefs.getBoolean("$key.mode", false)
         if (questions.isEmpty()) questions.addAll(0 until wordCount)
         index = index.coerceIn(0, questions.size - 1)
     }
@@ -62,7 +60,6 @@ class StudyStore(context: Context, level: Int) {
             .putString("$key.wrong", JSONArray(wrongIds).toString())
             .putString("$key.questions", JSONArray(questions).toString())
             .putInt("$key.index", index)
-            .putBoolean("$key.mode", wrongOnly)
             .apply()
     }
 
@@ -72,7 +69,6 @@ class StudyStore(context: Context, level: Int) {
         questions.clear()
         questions.addAll(0 until wordCount)
         index = 0
-        wrongOnly = false
         save()
     }
 }

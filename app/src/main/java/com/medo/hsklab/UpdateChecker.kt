@@ -3,6 +3,7 @@ package com.medo.hsklab
 import android.content.Context
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -46,6 +47,7 @@ object UpdateChecker {
             conn = URL(VERSION_URL).openConnection() as HttpURLConnection
             conn.connectTimeout = 4000
             conn.readTimeout = 4000
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
             val raw = conn.inputStream.bufferedReader().use { it.readText() }
             val o = JSONObject(raw)
             val releases = mutableListOf<ReleaseNote>()
@@ -74,29 +76,52 @@ object UpdateChecker {
         }
     }
 
-    /** Downloads the APK into cacheDir; returns it, or null on any error. */
+    private const val MAX_APK_BYTES = 150L * 1024 * 1024
+
+    /**
+     * Downloads the APK into cacheDir; returns it, or null on any error.
+     * [onProgress] is called on the calling thread with 0..100.
+     */
     fun download(context: Context, url: String, onProgress: (Int) -> Unit): File? {
         var conn: HttpURLConnection? = null
+        val target = File(context.cacheDir, "update.apk")
+        val part = File(context.cacheDir, "update.apk.part")
         return try {
             conn = URL(url).openConnection() as HttpURLConnection
             conn.connectTimeout = 5000
             conn.readTimeout = 15000
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
             val total = conn.contentLength.toLong()
-            val out = File(context.cacheDir, "update.apk")
+            if (total > MAX_APK_BYTES) throw IOException("APK too large")
+            part.delete()
+            var lastPct = -1
             conn.inputStream.use { input ->
-                out.outputStream().use { output ->
+                part.outputStream().use { output ->
                     val buffer = ByteArray(8192)
                     var read = 0L
                     var n: Int
                     while (input.read(buffer).also { n = it } > 0) {
-                        output.write(buffer, 0, n)
                         read += n
-                        if (total > 0) onProgress((read * 100 / total).toInt())
+                        if (read > MAX_APK_BYTES) throw IOException("APK too large")
+                        output.write(buffer, 0, n)
+                        if (total > 0) {
+                            val pct = (read * 100 / total).toInt()
+                            if (pct != lastPct) {
+                                lastPct = pct
+                                onProgress(pct)
+                            }
+                        }
                     }
                 }
             }
-            if (out.length() > 0) out else null
+            if (total > 0 && part.length() != total) throw IOException("Incomplete download")
+            if (part.length() == 0L) throw IOException("Empty download")
+            if (target.exists()) target.delete()
+            if (!part.renameTo(target)) throw IOException("Could not move APK into place")
+            onProgress(100)
+            target
         } catch (e: Exception) {
+            part.delete()
             null
         } finally {
             conn?.disconnect()

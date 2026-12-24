@@ -1,6 +1,5 @@
 package com.medo.hsklab
 
-import android.content.Context
 import java.util.Locale
 
 data class SearchHit(val word: Word, val level: Int, val levelTitle: String)
@@ -36,7 +35,7 @@ object SearchIndex {
         .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
         .replace('ى', 'ي').replace('ة', 'ه')
 
-    fun search(context: Context, rawQuery: String): List<SearchHit> {
+    fun search(rawQuery: String): List<SearchHit> {
         val query = rawQuery.trim()
         if (query.isEmpty()) return emptyList()
         val qPinyin = normalizePinyin(query)
@@ -48,13 +47,14 @@ object SearchIndex {
             Levels.words(level).forEach { word ->
                 val pinyin = normalizePinyin(word.pinyin)
                 val score = when {
-                    word.hanzi.contains(query) -> 0
-                    qPinyin.isNotEmpty() && pinyin == qPinyin -> 1
-                    qPinyin.isNotEmpty() && pinyin.startsWith(qPinyin) -> 2
-                    qPinyin.isNotEmpty() && pinyin.contains(qPinyin) -> 3
-                    normalizeArabic(word.ar).contains(qArabic) && qArabic.isNotEmpty() -> 4
-                    normalizeArabic(word.sound).contains(qArabic) && qArabic.isNotEmpty() -> 5
-                    word.en.lowercase(Locale.ROOT).contains(qLower) -> 6
+                    word.hanzi == query -> 0
+                    word.hanzi.contains(query) -> 1
+                    qPinyin.isNotEmpty() && pinyin == qPinyin -> 2
+                    qPinyin.isNotEmpty() && pinyin.startsWith(qPinyin) -> 3
+                    qPinyin.isNotEmpty() && pinyin.contains(qPinyin) -> 4
+                    normalizeArabic(word.ar).contains(qArabic) && qArabic.isNotEmpty() -> 5
+                    normalizeArabic(word.sound).contains(qArabic) && qArabic.isNotEmpty() -> 6
+                    word.en.lowercase(Locale.ROOT).contains(qLower) -> 7
                     else -> -1
                 }
                 if (score >= 0) scored += score to SearchHit(word, level, Levels.title(level))
